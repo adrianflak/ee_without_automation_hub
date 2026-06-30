@@ -1,0 +1,793 @@
+Ansible Builder is generating your execution environment build context.
+File context/_build/requirements.yml will be created.
+File context/_build/requirements.txt will be created.
+File context/_build/bindep.txt will be created.
+File context/_build/scripts/assemble will be created.
+File context/_build/scripts/install-from-bindep will be created.
+File context/_build/scripts/introspect.py will be created.
+File context/_build/scripts/check_galaxy will be created.
+File context/_build/scripts/check_ansible will be created.
+File context/_build/scripts/pip_install will be created.
+File context/_build/scripts/entrypoint will be created.
+Ansible Builder is building your execution environment image. Tags: ex374-ee:1.0
+Running command:
+  podman build -f context/Containerfile -t ex374-ee:1.0 context
+[1/4] STEP 1/13: FROM registry.redhat.io/ansible-automation-platform-25/ee-minimal-rhel8:latest AS base
+[1/4] STEP 2/13: USER root
+--> Using cache 34296aa43a566520b8f5a84e36224f6fdce6c4fd713b51a18242b893cf77bf17
+--> 34296aa43a56
+[1/4] STEP 3/13: ENV PIP_BREAK_SYSTEM_PACKAGES=1
+--> Using cache 78a285b8bb076908a33a836786bc91ff84bd51dcf12a1b6613f4043a09cdd279
+--> 78a285b8bb07
+[1/4] STEP 4/13: ARG EE_BASE_IMAGE
+--> Using cache 56846fd150ad286bc192e6e68c95030184be36f1b568732cf0d764d81a70079c
+--> 56846fd150ad
+[1/4] STEP 5/13: ARG PYCMD
+--> Using cache c3c915bd11386cc4c79f2b2775ddcab3065ed91c553b7df973d2f5e162ecfc2f
+--> c3c915bd1138
+[1/4] STEP 6/13: ARG PKGMGR_PRESERVE_CACHE
+--> Using cache 1e9bbac3579f42a5354e18fd5a126c34563ea537d37ae71889b7315d3d9ee105
+--> 1e9bbac3579f
+[1/4] STEP 7/13: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS
+--> Using cache cced5833956f44cf6b7f35fec0e6eb6123733f20ec21cf3a3ce0371e31f913d4
+--> cced5833956f
+[1/4] STEP 8/13: ARG ANSIBLE_GALAXY_CLI_ROLE_OPTS
+--> Using cache 16367c5a9a255b06f69f0b2c53e140eacc5c4314864d12b2566153eb0891bf8c
+--> 16367c5a9a25
+[1/4] STEP 9/13: ARG PKGMGR
+--> Using cache 5dc27216e1305114788a3198c02a43b27b7a40820a8cf9f5325e5c6055f0d2b3
+--> 5dc27216e130
+[1/4] STEP 10/13: COPY _build/scripts/ /output/scripts/
+--> Using cache b09bfd3407df5077a3829d8e5b444b760ff2806b65bed885d6e81a58895d41c2
+--> b09bfd3407df
+[1/4] STEP 11/13: COPY _build/scripts/entrypoint /opt/builder/bin/entrypoint
+--> Using cache 2ec3c393273d7381e7ae8de2cd57c3b62853d21f446a9fc02c5392155d924c53
+--> 2ec3c393273d
+[1/4] STEP 12/13: RUN microdnf install -y dnf && microdnf clean all
+--> Using cache 5d431cccf92f6c1888413ff5852368874fc60974eae2ce6e8d54ce172159604e
+--> 5d431cccf92f
+[1/4] STEP 13/13: RUN /output/scripts/pip_install $PYCMD
+--> Using cache 37b2d4c444ad0255aec6e8cd189f412ab78f6718d87388a738cd58c6d04aef0f
+--> 37b2d4c444ad
+[2/4] STEP 1/13: FROM 37b2d4c444ad0255aec6e8cd189f412ab78f6718d87388a738cd58c6d04aef0f AS galaxy
+[2/4] STEP 2/13: ARG EE_BASE_IMAGE
+--> Using cache 3ebd5c96782b6c3184b2d03018aee01a543d47c24877aa8311895c62a43fdb09
+--> 3ebd5c96782b
+[2/4] STEP 3/13: ARG PYCMD
+--> Using cache 5ee7aab4b425915f57e65ce5baed4865b7bc5bc10351dac97ecda48563d93c04
+--> 5ee7aab4b425
+[2/4] STEP 4/13: ARG PKGMGR_PRESERVE_CACHE
+--> Using cache c4207708dd1ce476a035b6f24056095886a3c77c1c5eff3c9be950104e710c87
+--> c4207708dd1c
+[2/4] STEP 5/13: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS
+--> Using cache 8ced104de11289ee5218503f2ad9ce5e8276a1fe8cb0443b8fa204f08673aad4
+--> 8ced104de112
+[2/4] STEP 6/13: ARG ANSIBLE_GALAXY_CLI_ROLE_OPTS
+--> Using cache a00559fefcf159d80f9f75fe57822faf6379d8584ad3a7d94e32f42730fe49eb
+--> a00559fefcf1
+[2/4] STEP 7/13: ARG PKGMGR
+--> Using cache 35331b51b391b4b794e07794b28ab446284017a3c0e0384d7afe0610729e6ec9
+--> 35331b51b391
+[2/4] STEP 8/13: RUN /output/scripts/check_galaxy
+--> Using cache 9cc33b0cbff4cb29359d825ba156fb41134abf738466cf83e0d094818a2acbc1
+--> 9cc33b0cbff4
+[2/4] STEP 9/13: COPY _build /build
+--> 554929faa9a1
+[2/4] STEP 10/13: WORKDIR /build
+--> 1615dec85dde
+[2/4] STEP 11/13: RUN mkdir -p /usr/share/ansible
+--> ab807b7a8604
+[2/4] STEP 12/13: RUN ansible-galaxy role install $ANSIBLE_GALAXY_CLI_ROLE_OPTS -r requirements.yml --roles-path "/usr/share/ansible/roles"
+/usr/lib64/python3.12/site-packages/cryptography/hazmat/backends/openssl/backend.py:8: CryptographyDeprecationWarning: You are using OpenSSL < 3.0. Support for OpenSSL < 3.0 is deprecated and will be removed in the next release. Please upgrade to OpenSSL 3.0 or later.
+  from cryptography.hazmat.bindings.openssl import binding
+Skipping install, no requirements found
+--> 42f530847215
+[2/4] STEP 13/13: RUN ANSIBLE_GALAXY_DISABLE_GPG_VERIFY=1 ansible-galaxy collection install $ANSIBLE_GALAXY_CLI_COLLECTION_OPTS -r requirements.yml --collections-path "/usr/share/ansible/collections"
+/usr/lib64/python3.12/site-packages/cryptography/hazmat/backends/openssl/backend.py:8: CryptographyDeprecationWarning: You are using OpenSSL < 3.0. Support for OpenSSL < 3.0 is deprecated and will be removed in the next release. Please upgrade to OpenSSL 3.0 or later.
+  from cryptography.hazmat.bindings.openssl import binding
+Starting galaxy collection install process
+Process install dependency map
+Starting collection install process
+Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/ansible-posix-2.2.0.tar.gz to /home/runner/.ansible/tmp/ansible-local-1m5h3m9z_/tmpaxhe5t0b/ansible-posix-2.2.0-848bey5n
+Installing 'ansible.posix:2.2.0' to '/usr/share/ansible/collections/ansible_collections/ansible/posix'
+ansible.posix:2.2.0 was installed successfully
+Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-docker-5.2.1.tar.gz to /home/runner/.ansible/tmp/ansible-local-1m5h3m9z_/tmpaxhe5t0b/community-docker-5.2.1-9k6o7g_h
+Installing 'community.docker:5.2.1' to '/usr/share/ansible/collections/ansible_collections/community/docker'
+community.docker:5.2.1 was installed successfully
+Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-library_inventory_filtering_v1-1.1.5.tar.gz to /home/runner/.ansible/tmp/ansible-local-1m5h3m9z_/tmpaxhe5t0b/community-library_inventory_filtering_v1-1.1.5-fdp90kn9
+Installing 'community.library_inventory_filtering_v1:1.1.5' to '/usr/share/ansible/collections/ansible_collections/community/library_inventory_filtering_v1'
+community.library_inventory_filtering_v1:1.1.5 was installed successfully
+Downloading https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/community-general-13.1.0.tar.gz to /home/runner/.ansible/tmp/ansible-local-1m5h3m9z_/tmpaxhe5t0b/community-general-13.1.0-17ja2dd8
+Installing 'community.general:13.1.0' to '/usr/share/ansible/collections/ansible_collections/community/general'
+community.general:13.1.0 was installed successfully
+--> 3325fe256d01
+[3/4] STEP 1/15: FROM 37b2d4c444ad0255aec6e8cd189f412ab78f6718d87388a738cd58c6d04aef0f AS builder
+[3/4] STEP 2/15: ENV PIP_BREAK_SYSTEM_PACKAGES=1
+--> 369304eabccd
+[3/4] STEP 3/15: WORKDIR /build
+--> a30bcf4c157f
+[3/4] STEP 4/15: ARG EE_BASE_IMAGE
+--> 88358e201025
+[3/4] STEP 5/15: ARG PYCMD
+--> d5f86de2cde2
+[3/4] STEP 6/15: ARG PKGMGR_PRESERVE_CACHE
+--> 4e3e87b67d1e
+[3/4] STEP 7/15: ARG ANSIBLE_GALAXY_CLI_COLLECTION_OPTS
+--> 300d0e1286f3
+[3/4] STEP 8/15: ARG ANSIBLE_GALAXY_CLI_ROLE_OPTS
+--> a0512c1224d0
+[3/4] STEP 9/15: ARG PKGMGR
+--> df28974f0ac9
+[3/4] STEP 10/15: RUN $PYCMD -m pip install --no-cache-dir bindep pyyaml packaging
+Collecting bindep
+  Obtaining dependency information for bindep from https://files.pythonhosted.org/packages/6e/50/b102034fbff7f86dc1120ba72309c12a9a4937e02b941e7c7a301879dc0f/bindep-2.14.0-py3-none-any.whl.metadata
+  Downloading bindep-2.14.0-py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: pyyaml in /usr/lib64/python3.12/site-packages (6.0.1)
+Requirement already satisfied: packaging in /usr/lib/python3.12/site-packages (23.2)
+Requirement already satisfied: distro>=1.7 in /usr/lib/python3.12/site-packages (from bindep) (1.9.0)
+Collecting Parsley (from bindep)
+  Obtaining dependency information for Parsley from https://files.pythonhosted.org/packages/2b/d6/4fed8d65e28a970e1c5cb33ce9c7e22e3de745e1b2ae37af051ef16aea3b/Parsley-1.3-py2.py3-none-any.whl.metadata
+  Downloading Parsley-1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=2 (from bindep)
+  Obtaining dependency information for pbr>=2 from https://files.pythonhosted.org/packages/c0/db/61efa0d08a99f897ef98256b03e563092d36cc38dc4ebe4a85020fe40b31/pbr-7.0.3-py2.py3-none-any.whl.metadata
+  Downloading pbr-7.0.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: setuptools in /usr/lib/python3.12/site-packages (from pbr>=2->bindep) (68.2.2)
+Downloading bindep-2.14.0-py3-none-any.whl (35 kB)
+Downloading pbr-7.0.3-py2.py3-none-any.whl (131 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.9/131.9 kB 5.7 MB/s eta 0:00:00
+Downloading Parsley-1.3-py2.py3-none-any.whl (88 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.9/88.9 kB 54.0 MB/s eta 0:00:00
+Installing collected packages: Parsley, pbr, bindep
+Successfully installed Parsley-1.3 bindep-2.14.0 pbr-7.0.3
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+--> 688063b64b9c
+[3/4] STEP 11/15: COPY --from=galaxy /usr/share/ansible /usr/share/ansible
+--> 19e1e7c3d214
+[3/4] STEP 12/15: COPY _build/requirements.txt requirements.txt
+--> 7490167c85de
+[3/4] STEP 13/15: COPY _build/bindep.txt bindep.txt
+--> 610f96b4aa4f
+[3/4] STEP 14/15: RUN $PYCMD /output/scripts/introspect.py introspect --user-pip=requirements.txt --user-bindep=bindep.txt --write-bindep=/tmp/src/bindep.txt --write-pip=/tmp/src/requirements.txt
+Creating parent directory for /tmp/src/requirements.txt
+---
+python:
+- 'docker  # from collection community.docker'
+- 'urllib3  # from collection community.docker'
+- 'requests  # from collection community.docker'
+- 'paramiko  # from collection community.docker'
+- 'urllib3==1.26.20  # from collection user'
+- 'requests==2.27.1  # from collection user'
+- 'paramiko==3.5.1  # from collection user'
+system:
+- 'rsync [platform:redhat]  # from collection ansible.posix'
+- 'git [platform:rpm]  # from collection user'
+- 'python3 [platform:rpm]  # from collection user'
+- 'python3-pip [platform:rpm]  # from collection user'
+- 'rsync [platform:rpm]  # from collection user'
+- 'gcc [platform:rpm]  # from collection user'
+- 'openssl-devel [platform:rpm]  # from collection user'
+- 'libffi-devel [platform:rpm]  # from collection user'
+- 'rust [platform:rpm]  # from collection user'
+- 'cargo [platform:rpm]  # from collection user'
+
+--> 4aa49d1930a9
+[3/4] STEP 15/15: RUN /output/scripts/assemble
+++ source /etc/os-release
++++ NAME='Red Hat Enterprise Linux'
++++ VERSION='8.10 (Ootpa)'
++++ ID=rhel
++++ ID_LIKE=fedora
++++ VERSION_ID=8.10
++++ PLATFORM_ID=platform:el8
++++ PRETTY_NAME='Red Hat Enterprise Linux 8.10 (Ootpa)'
++++ ANSI_COLOR='0;31'
++++ CPE_NAME=cpe:/o:redhat:enterprise_linux:8::baseos
++++ HOME_URL=https://www.redhat.com/
++++ DOCUMENTATION_URL=https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8
++++ BUG_REPORT_URL=https://issues.redhat.com/
++++ REDHAT_BUGZILLA_PRODUCT='Red Hat Enterprise Linux 8'
++++ REDHAT_BUGZILLA_PRODUCT_VERSION=8.10
++++ REDHAT_SUPPORT_PRODUCT='Red Hat Enterprise Linux'
++++ REDHAT_SUPPORT_PRODUCT_VERSION=8.10
+++ echo rhel
++ RELEASE=rhel
++ PKGMGR=/usr/bin/dnf
++ PKGMGR_OPTS=
++ PKGMGR_PRESERVE_CACHE=
++ PYCMD=/usr/bin/python3
++ PIPCMD='/usr/bin/python3 -m pip'
++ '[' -z /usr/bin/dnf ']'
++ '[' /usr/bin/dnf = /usr/bin/microdnf ']'
++ mkdir -p /output/bindep
++ mkdir -p /output/wheels
++ mkdir -p /tmp/src
++ cd /tmp/src
++ PACKAGES=
++ PIP_OPTS=
++ install_bindep
++ '[' -f bindep.txt ']'
++ bindep -l newline
++ sort
++ '[' rhel == centos ']'
+++ bindep -b compile
+++ true
++ compile_packages='cargo
+gcc
+git
+libffi-devel
+openssl-devel
+python3
+python3-pip
+rsync
+rust'
++ '[' '!' -z 'cargo
+gcc
+git
+libffi-devel
+openssl-devel
+python3
+python3-pip
+rsync
+rust' ']'
++ /usr/bin/dnf install -y cargo gcc git libffi-devel openssl-devel python3 python3-pip rsync rust
+Red Hat Universal Base Image 8 (RPMs) - BaseOS  1.9 MB/s | 734 kB     00:00    
+Red Hat Universal Base Image 8 (RPMs) - AppStre 8.5 MB/s | 3.7 MB     00:00    
+Red Hat Universal Base Image 8 (RPMs) - CodeRea 680 kB/s | 188 kB     00:00    
+Dependencies resolved.
+=====================================================================================================
+ Package                  Arch    Version                                 Repository             Size
+=====================================================================================================
+Installing:
+ cargo                    x86_64  1.92.0-1.module+el8.10.0+23854+aa7622f9 ubi-8-appstream-rpms  9.0 M
+ gcc                      x86_64  8.5.0-28.el8_10                         ubi-8-appstream-rpms   23 M
+ git                      x86_64  2.43.7-1.el8_10                         ubi-8-appstream-rpms   93 k
+ libffi-devel             x86_64  3.1-24.el8                              ubi-8-baseos-rpms      29 k
+ openssl-devel            x86_64  1:1.1.1k-16.el8_6                       ubi-8-baseos-rpms     2.3 M
+ python3-pip              noarch  9.0.3-24.el8                            ubi-8-appstream-rpms   20 k
+ python36                 x86_64  3.6.8-39.module+el8.10.0+20784+edafcd43 ubi-8-appstream-rpms   20 k
+ rsync                    x86_64  3.1.3-27.el8_10                         ubi-8-baseos-rpms     417 k
+ rust                     x86_64  1.92.0-1.module+el8.10.0+23854+aa7622f9 ubi-8-appstream-rpms   32 M
+Upgrading:
+ glibc                    x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms     2.2 M
+ glibc-common             x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms     1.0 M
+ glibc-langpack-en        x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms     834 k
+ glibc-minimal-langpack   x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms      73 k
+ openssl-libs             x86_64  1:1.1.1k-16.el8_6                       ubi-8-baseos-rpms     1.5 M
+Installing dependencies:
+ binutils                 x86_64  2.30-128.el8_10                         ubi-8-baseos-rpms     5.8 M
+ cpp                      x86_64  8.5.0-28.el8_10                         ubi-8-appstream-rpms   10 M
+ emacs-filesystem         noarch  1:26.1-15.el8_10                        ubi-8-baseos-rpms      71 k
+ git-core-doc             noarch  2.43.7-1.el8_10                         ubi-8-appstream-rpms  3.1 M
+ glibc-devel              x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms      91 k
+ glibc-headers            x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms     496 k
+ groff-base               x86_64  1.22.3-18.el8                           ubi-8-baseos-rpms     1.0 M
+ isl                      x86_64  0.16.1-6.el8                            ubi-8-appstream-rpms  841 k
+ kernel-headers           x86_64  4.18.0-553.137.1.el8_10                 ubi-8-baseos-rpms      12 M
+ keyutils-libs-devel      x86_64  1.5.10-9.el8                            ubi-8-baseos-rpms      48 k
+ krb5-devel               x86_64  1.18.2-34.el8_10                        ubi-8-baseos-rpms     562 k
+ libcom_err-devel         x86_64  1.45.6-7.el8_10                         ubi-8-baseos-rpms      38 k
+ libgomp                  x86_64  8.5.0-28.el8_10                         ubi-8-baseos-rpms     209 k
+ libmpc                   x86_64  1.1.0-9.1.el8                           ubi-8-appstream-rpms   61 k
+ libpkgconf               x86_64  1.4.2-1.el8                             ubi-8-baseos-rpms      35 k
+ libselinux-devel         x86_64  2.9-11.el8_10                           ubi-8-baseos-rpms     199 k
+ libsepol-devel           x86_64  2.9-3.el8                               ubi-8-baseos-rpms      87 k
+ libverto-devel           x86_64  0.3.2-2.el8                             ubi-8-baseos-rpms      18 k
+ libxcrypt-devel          x86_64  4.1.1-6.el8                             ubi-8-baseos-rpms      25 k
+ llvm-filesystem          x86_64  21.1.8-1.module+el8.10.0+23969+c061985f ubi-8-appstream-rpms   37 k
+ llvm-libs                x86_64  21.1.8-1.module+el8.10.0+23969+c061985f ubi-8-appstream-rpms   36 M
+ ncurses                  x86_64  6.1-10.20180224.el8                     ubi-8-baseos-rpms     387 k
+ openssl                  x86_64  1:1.1.1k-16.el8_6                       ubi-8-baseos-rpms     711 k
+ pcre2-devel              x86_64  10.32-3.el8_6                           ubi-8-baseos-rpms     605 k
+ pcre2-utf16              x86_64  10.32-3.el8_6                           ubi-8-baseos-rpms     229 k
+ pcre2-utf32              x86_64  10.32-3.el8_6                           ubi-8-baseos-rpms     220 k
+ perl-Carp                noarch  1.42-396.el8                            ubi-8-baseos-rpms      30 k
+ perl-Data-Dumper         x86_64  2.167-399.el8                           ubi-8-baseos-rpms      58 k
+ perl-Digest              noarch  1.17-395.el8                            ubi-8-appstream-rpms   27 k
+ perl-Digest-MD5          x86_64  2.55-396.el8                            ubi-8-appstream-rpms   37 k
+ perl-Encode              x86_64  4:2.97-3.el8                            ubi-8-baseos-rpms     1.5 M
+ perl-Errno               x86_64  1.28-423.el8_10                         ubi-8-baseos-rpms      77 k
+ perl-Error               noarch  1:0.17025-2.el8                         ubi-8-appstream-rpms   46 k
+ perl-Exporter            noarch  5.72-396.el8                            ubi-8-baseos-rpms      34 k
+ perl-File-Path           noarch  2.15-2.el8                              ubi-8-baseos-rpms      38 k
+ perl-File-Temp           noarch  0.230.600-1.el8                         ubi-8-baseos-rpms      63 k
+ perl-Getopt-Long         noarch  1:2.50-4.el8                            ubi-8-baseos-rpms      63 k
+ perl-Git                 noarch  2.43.7-1.el8_10                         ubi-8-appstream-rpms   79 k
+ perl-HTTP-Tiny           noarch  0.074-3.el8                             ubi-8-baseos-rpms      59 k
+ perl-IO                  x86_64  1.38-423.el8_10                         ubi-8-baseos-rpms     143 k
+ perl-IO-Socket-IP        noarch  0.39-5.el8                              ubi-8-appstream-rpms   47 k
+ perl-IO-Socket-SSL       noarch  2.066-4.module+el8.3.0+6446+594cad75    ubi-8-appstream-rpms  298 k
+ perl-MIME-Base64         x86_64  3.15-396.el8                            ubi-8-baseos-rpms      31 k
+ perl-Mozilla-CA          noarch  20160104-7.module+el8.3.0+6498+9eecfe51 ubi-8-appstream-rpms   15 k
+ perl-Net-SSLeay          x86_64  1.88-2.module+el8.6.0+13392+f0897f98    ubi-8-appstream-rpms  379 k
+ perl-PathTools           x86_64  3.74-1.el8                              ubi-8-baseos-rpms      90 k
+ perl-Pod-Escapes         noarch  1:1.07-395.el8                          ubi-8-baseos-rpms      20 k
+ perl-Pod-Perldoc         noarch  3.28-396.el8                            ubi-8-baseos-rpms      88 k
+ perl-Pod-Simple          noarch  1:3.35-395.el8                          ubi-8-baseos-rpms     213 k
+ perl-Pod-Usage           noarch  4:1.69-395.el8                          ubi-8-baseos-rpms      34 k
+ perl-Scalar-List-Utils   x86_64  3:1.49-2.el8                            ubi-8-baseos-rpms      68 k
+ perl-Socket              x86_64  4:2.027-3.el8                           ubi-8-baseos-rpms      59 k
+ perl-Storable            x86_64  1:3.11-3.el8                            ubi-8-baseos-rpms      98 k
+ perl-Term-ANSIColor      noarch  4.06-396.el8                            ubi-8-baseos-rpms      46 k
+ perl-Term-Cap            noarch  1.17-395.el8                            ubi-8-baseos-rpms      23 k
+ perl-TermReadKey         x86_64  2.37-7.el8                              ubi-8-appstream-rpms   40 k
+ perl-Text-ParseWords     noarch  3.30-395.el8                            ubi-8-baseos-rpms      18 k
+ perl-Text-Tabs+Wrap      noarch  2013.0523-395.el8                       ubi-8-baseos-rpms      24 k
+ perl-Time-Local          noarch  1:1.280-1.el8                           ubi-8-baseos-rpms      34 k
+ perl-URI                 noarch  1.73-3.el8                              ubi-8-appstream-rpms  116 k
+ perl-Unicode-Normalize   x86_64  1.25-396.el8                            ubi-8-baseos-rpms      82 k
+ perl-constant            noarch  1.33-396.el8                            ubi-8-baseos-rpms      25 k
+ perl-interpreter         x86_64  4:5.26.3-423.el8_10                     ubi-8-baseos-rpms     6.3 M
+ perl-libnet              noarch  3.11-3.el8                              ubi-8-appstream-rpms  121 k
+ perl-libs                x86_64  4:5.26.3-423.el8_10                     ubi-8-baseos-rpms     1.6 M
+ perl-macros              x86_64  4:5.26.3-423.el8_10                     ubi-8-baseos-rpms      73 k
+ perl-parent              noarch  1:0.237-1.el8                           ubi-8-baseos-rpms      20 k
+ perl-podlators           noarch  4.11-1.el8                              ubi-8-baseos-rpms     118 k
+ perl-threads             x86_64  1:2.21-2.el8                            ubi-8-baseos-rpms      61 k
+ perl-threads-shared      x86_64  1.58-2.el8                              ubi-8-baseos-rpms      48 k
+ pkgconf                  x86_64  1.4.2-1.el8                             ubi-8-baseos-rpms      38 k
+ pkgconf-m4               noarch  1.4.2-1.el8                             ubi-8-baseos-rpms      17 k
+ pkgconf-pkg-config       x86_64  1.4.2-1.el8                             ubi-8-baseos-rpms      15 k
+ python3-setuptools       noarch  39.2.0-9.el8_10                         ubi-8-baseos-rpms     163 k
+ rust-std-static          x86_64  1.92.0-1.module+el8.10.0+23854+aa7622f9 ubi-8-appstream-rpms   39 M
+ zlib-devel               x86_64  1.2.11-25.el8                           ubi-8-baseos-rpms      59 k
+Installing weak dependencies:
+ glibc-gconv-extra        x86_64  2.28-251.el8_10.37                      ubi-8-baseos-rpms     1.6 M
+ openssl-pkcs11           x86_64  0.4.10-3.el8                            ubi-8-baseos-rpms      66 k
+Enabling module streams:
+ llvm-toolset                     rhel8                                                              
+ perl                             5.26                                                               
+ perl-IO-Socket-SSL               2.066                                                              
+ perl-libwww-perl                 6.34                                                               
+ python36                         3.6                                                                
+ rust-toolset                     rhel8                                                              
+
+Transaction Summary
+=====================================================================================================
+Install  87 Packages
+Upgrade   5 Packages
+
+Total download size: 199 M
+Downloading Packages:
+(1/92): emacs-filesystem-26.1-15.el8_10.noarch. 535 kB/s |  71 kB     00:00    
+(2/92): glibc-devel-2.28-251.el8_10.37.x86_64.r 601 kB/s |  91 kB     00:00    
+(3/92): glibc-headers-2.28-251.el8_10.37.x86_64 5.9 MB/s | 496 kB     00:00    
+(4/92): glibc-gconv-extra-2.28-251.el8_10.37.x8  13 MB/s | 1.6 MB     00:00    
+(5/92): binutils-2.30-128.el8_10.x86_64.rpm      17 MB/s | 5.8 MB     00:00    
+(6/92): groff-base-1.22.3-18.el8.x86_64.rpm     8.2 MB/s | 1.0 MB     00:00    
+(7/92): keyutils-libs-devel-1.5.10-9.el8.x86_64 2.0 MB/s |  48 kB     00:00    
+(8/92): krb5-devel-1.18.2-34.el8_10.x86_64.rpm   11 MB/s | 562 kB     00:00    
+(9/92): kernel-headers-4.18.0-553.137.1.el8_10.  61 MB/s |  12 MB     00:00    
+(10/92): libcom_err-devel-1.45.6-7.el8_10.x86_6 476 kB/s |  38 kB     00:00    
+(11/92): libffi-devel-3.1-24.el8.x86_64.rpm     540 kB/s |  29 kB     00:00    
+(12/92): libgomp-8.5.0-28.el8_10.x86_64.rpm     6.9 MB/s | 209 kB     00:00    
+(13/92): libpkgconf-1.4.2-1.el8.x86_64.rpm      1.2 MB/s |  35 kB     00:00    
+(14/92): libselinux-devel-2.9-11.el8_10.x86_64. 7.2 MB/s | 199 kB     00:00    
+(15/92): libverto-devel-0.3.2-2.el8.x86_64.rpm  851 kB/s |  18 kB     00:00    
+(16/92): libxcrypt-devel-4.1.1-6.el8.x86_64.rpm 1.0 MB/s |  25 kB     00:00    
+(17/92): libsepol-devel-2.9-3.el8.x86_64.rpm    2.2 MB/s |  87 kB     00:00    
+(18/92): ncurses-6.1-10.20180224.el8.x86_64.rpm  15 MB/s | 387 kB     00:00    
+(19/92): openssl-1.1.1k-16.el8_6.x86_64.rpm      20 MB/s | 711 kB     00:00    
+(20/92): openssl-pkcs11-0.4.10-3.el8.x86_64.rpm 2.9 MB/s |  66 kB     00:00    
+(21/92): openssl-devel-1.1.1k-16.el8_6.x86_64.r  48 MB/s | 2.3 MB     00:00    
+(22/92): pcre2-utf16-10.32-3.el8_6.x86_64.rpm   8.9 MB/s | 229 kB     00:00    
+(23/92): pcre2-devel-10.32-3.el8_6.x86_64.rpm    18 MB/s | 605 kB     00:00    
+(24/92): pcre2-utf32-10.32-3.el8_6.x86_64.rpm   9.2 MB/s | 220 kB     00:00    
+(25/92): perl-Carp-1.42-396.el8.noarch.rpm      1.4 MB/s |  30 kB     00:00    
+(26/92): perl-Data-Dumper-2.167-399.el8.x86_64. 2.5 MB/s |  58 kB     00:00    
+(27/92): perl-Errno-1.28-423.el8_10.x86_64.rpm  3.4 MB/s |  77 kB     00:00    
+(28/92): perl-Exporter-5.72-396.el8.noarch.rpm  1.4 MB/s |  34 kB     00:00    
+(29/92): perl-File-Path-2.15-2.el8.noarch.rpm   1.6 MB/s |  38 kB     00:00    
+(30/92): perl-File-Temp-0.230.600-1.el8.noarch. 2.3 MB/s |  63 kB     00:00    
+(31/92): perl-Getopt-Long-2.50-4.el8.noarch.rpm 2.1 MB/s |  63 kB     00:00    
+(32/92): perl-Encode-2.97-3.el8.x86_64.rpm       17 MB/s | 1.5 MB     00:00    
+(33/92): perl-HTTP-Tiny-0.074-3.el8.noarch.rpm  1.8 MB/s |  59 kB     00:00    
+(34/92): perl-IO-1.38-423.el8_10.x86_64.rpm     5.0 MB/s | 143 kB     00:00    
+(35/92): perl-MIME-Base64-3.15-396.el8.x86_64.r 1.4 MB/s |  31 kB     00:00    
+(36/92): perl-PathTools-3.74-1.el8.x86_64.rpm   3.5 MB/s |  90 kB     00:00    
+(37/92): perl-Pod-Escapes-1.07-395.el8.noarch.r 956 kB/s |  20 kB     00:00    
+(38/92): perl-Pod-Perldoc-3.28-396.el8.noarch.r 2.9 MB/s |  88 kB     00:00    
+(39/92): perl-Pod-Simple-3.35-395.el8.noarch.rp 8.2 MB/s | 213 kB     00:00    
+(40/92): perl-Pod-Usage-1.69-395.el8.noarch.rpm 1.6 MB/s |  34 kB     00:00    
+(41/92): perl-Scalar-List-Utils-1.49-2.el8.x86_ 3.1 MB/s |  68 kB     00:00    
+(42/92): perl-Socket-2.027-3.el8.x86_64.rpm     2.3 MB/s |  59 kB     00:00    
+(43/92): perl-Storable-3.11-3.el8.x86_64.rpm    4.3 MB/s |  98 kB     00:00    
+(44/92): perl-Term-ANSIColor-4.06-396.el8.noarc 2.1 MB/s |  46 kB     00:00    
+(45/92): perl-Term-Cap-1.17-395.el8.noarch.rpm  845 kB/s |  23 kB     00:00    
+(46/92): perl-Text-ParseWords-3.30-395.el8.noar 748 kB/s |  18 kB     00:00    
+(47/92): perl-Text-Tabs+Wrap-2013.0523-395.el8. 1.0 MB/s |  24 kB     00:00    
+(48/92): perl-Unicode-Normalize-1.25-396.el8.x8 3.6 MB/s |  82 kB     00:00    
+(49/92): perl-Time-Local-1.280-1.el8.noarch.rpm 1.4 MB/s |  34 kB     00:00    
+(50/92): perl-constant-1.33-396.el8.noarch.rpm  1.0 MB/s |  25 kB     00:00    
+(51/92): perl-macros-5.26.3-423.el8_10.x86_64.r 2.6 MB/s |  73 kB     00:00    
+(52/92): perl-libs-5.26.3-423.el8_10.x86_64.rpm  31 MB/s | 1.6 MB     00:00    
+(53/92): perl-parent-0.237-1.el8.noarch.rpm     953 kB/s |  20 kB     00:00    
+(54/92): perl-interpreter-5.26.3-423.el8_10.x86  69 MB/s | 6.3 MB     00:00    
+(55/92): perl-threads-2.21-2.el8.x86_64.rpm     1.9 MB/s |  61 kB     00:00    
+(56/92): perl-podlators-4.11-1.el8.noarch.rpm   2.7 MB/s | 118 kB     00:00    
+(57/92): perl-threads-shared-1.58-2.el8.x86_64. 2.2 MB/s |  48 kB     00:00    
+(58/92): pkgconf-1.4.2-1.el8.x86_64.rpm         1.7 MB/s |  38 kB     00:00    
+(59/92): pkgconf-m4-1.4.2-1.el8.noarch.rpm      506 kB/s |  17 kB     00:00    
+(60/92): pkgconf-pkg-config-1.4.2-1.el8.x86_64. 662 kB/s |  15 kB     00:00    
+(61/92): rsync-3.1.3-27.el8_10.x86_64.rpm        13 MB/s | 417 kB     00:00    
+(62/92): zlib-devel-1.2.11-25.el8.x86_64.rpm    2.2 MB/s |  59 kB     00:00    
+(63/92): libmpc-1.1.0-9.1.el8.x86_64.rpm        2.7 MB/s |  61 kB     00:00    
+(64/92): python3-setuptools-39.2.0-9.el8_10.noa 2.1 MB/s | 163 kB     00:00    
+(65/92): isl-0.16.1-6.el8.x86_64.rpm             22 MB/s | 841 kB     00:00    
+(66/92): perl-Digest-1.17-395.el8.noarch.rpm    1.3 MB/s |  27 kB     00:00    
+(67/92): perl-Digest-MD5-2.55-396.el8.x86_64.rp 1.7 MB/s |  37 kB     00:00    
+(68/92): perl-Error-0.17025-2.el8.noarch.rpm    2.0 MB/s |  46 kB     00:00    
+(69/92): perl-IO-Socket-IP-0.39-5.el8.noarch.rp 2.2 MB/s |  47 kB     00:00    
+(70/92): perl-IO-Socket-SSL-2.066-4.module+el8.  12 MB/s | 298 kB     00:00    
+(71/92): perl-Mozilla-CA-20160104-7.module+el8. 669 kB/s |  15 kB     00:00    
+(72/92): perl-Net-SSLeay-1.88-2.module+el8.6.0+  15 MB/s | 379 kB     00:00    
+(73/92): perl-TermReadKey-2.37-7.el8.x86_64.rpm 1.8 MB/s |  40 kB     00:00    
+(74/92): perl-libnet-3.11-3.el8.noarch.rpm      5.2 MB/s | 121 kB     00:00    
+(75/92): perl-URI-1.73-3.el8.noarch.rpm         1.7 MB/s | 116 kB     00:00    
+(76/92): git-2.43.7-1.el8_10.x86_64.rpm         3.5 MB/s |  93 kB     00:00    
+(77/92): cpp-8.5.0-28.el8_10.x86_64.rpm          70 MB/s |  10 MB     00:00    
+(78/92): perl-Git-2.43.7-1.el8_10.noarch.rpm    3.5 MB/s |  79 kB     00:00    
+(79/92): git-core-doc-2.43.7-1.el8_10.noarch.rp  28 MB/s | 3.1 MB     00:00    
+(80/92): python3-pip-9.0.3-24.el8.noarch.rpm    966 kB/s |  20 kB     00:00    
+(81/92): python36-3.6.8-39.module+el8.10.0+2078 616 kB/s |  20 kB     00:00    
+(82/92): llvm-filesystem-21.1.8-1.module+el8.10 932 kB/s |  37 kB     00:00    
+(83/92): gcc-8.5.0-28.el8_10.x86_64.rpm          71 MB/s |  23 MB     00:00    
+(84/92): cargo-1.92.0-1.module+el8.10.0+23854+a  44 MB/s | 9.0 MB     00:00    
+(85/92): rust-1.92.0-1.module+el8.10.0+23854+aa  70 MB/s |  32 MB     00:00    
+(86/92): rust-std-static-1.92.0-1.module+el8.10  74 MB/s |  39 MB     00:00    
+(87/92): glibc-2.28-251.el8_10.37.x86_64.rpm     14 MB/s | 2.2 MB     00:00    
+(88/92): glibc-common-2.28-251.el8_10.37.x86_64  23 MB/s | 1.0 MB     00:00    
+(89/92): glibc-langpack-en-2.28-251.el8_10.37.x  26 MB/s | 834 kB     00:00    
+(90/92): glibc-minimal-langpack-2.28-251.el8_10 3.0 MB/s |  73 kB     00:00    
+(91/92): openssl-libs-1.1.1k-16.el8_6.x86_64.rp  41 MB/s | 1.5 MB     00:00    
+(92/92): llvm-libs-21.1.8-1.module+el8.10.0+239  24 MB/s |  36 MB     00:01    
+--------------------------------------------------------------------------------
+Total                                            70 MB/s | 199 MB     00:02     
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                        1/1 
+  Upgrading        : glibc-common-2.28-251.el8_10.37.x86_64                1/97 
+  Upgrading        : glibc-langpack-en-2.28-251.el8_10.37.x86_64           2/97 
+  Running scriptlet: glibc-2.28-251.el8_10.37.x86_64                       3/97 
+  Upgrading        : glibc-2.28-251.el8_10.37.x86_64                       3/97 
+  Running scriptlet: glibc-2.28-251.el8_10.37.x86_64                       3/97 
+  Installing       : glibc-gconv-extra-2.28-251.el8_10.37.x86_64           4/97 
+  Running scriptlet: glibc-gconv-extra-2.28-251.el8_10.37.x86_64           4/97 
+  Installing       : openssl-1:1.1.1k-16.el8_6.x86_64                      5/97 
+  Installing       : openssl-pkcs11-0.4.10-3.el8.x86_64                    6/97 
+  Upgrading        : openssl-libs-1:1.1.1k-16.el8_6.x86_64                 7/97 
+  Running scriptlet: openssl-libs-1:1.1.1k-16.el8_6.x86_64                 7/97 
+  Installing       : libmpc-1.1.0-9.1.el8.x86_64                           8/97 
+  Installing       : cpp-8.5.0-28.el8_10.x86_64                            9/97 
+  Running scriptlet: cpp-8.5.0-28.el8_10.x86_64                            9/97 
+  Installing       : binutils-2.30-128.el8_10.x86_64                      10/97 
+  Running scriptlet: binutils-2.30-128.el8_10.x86_64                      10/97 
+  Installing       : groff-base-1.22.3-18.el8.x86_64                      11/97 
+  Installing       : libgomp-8.5.0-28.el8_10.x86_64                       12/97 
+  Running scriptlet: libgomp-8.5.0-28.el8_10.x86_64                       12/97 
+  Installing       : libpkgconf-1.4.2-1.el8.x86_64                        13/97 
+  Installing       : pkgconf-1.4.2-1.el8.x86_64                           14/97 
+  Installing       : ncurses-6.1-10.20180224.el8.x86_64                   15/97 
+  Installing       : perl-Digest-1.17-395.el8.noarch                      16/97 
+  Installing       : perl-Digest-MD5-2.55-396.el8.x86_64                  17/97 
+  Installing       : perl-Data-Dumper-2.167-399.el8.x86_64                18/97 
+  Installing       : perl-libnet-3.11-3.el8.noarch                        19/97 
+  Installing       : perl-URI-1.73-3.el8.noarch                           20/97 
+  Installing       : perl-Pod-Escapes-1:1.07-395.el8.noarch               21/97 
+  Installing       : perl-Time-Local-1:1.280-1.el8.noarch                 22/97 
+  Installing       : perl-IO-Socket-IP-0.39-5.el8.noarch                  23/97 
+  Installing       : perl-Mozilla-CA-20160104-7.module+el8.3.0+6498+9ee   24/97 
+  Installing       : perl-IO-Socket-SSL-2.066-4.module+el8.3.0+6446+594   25/97 
+  Installing       : perl-Net-SSLeay-1.88-2.module+el8.6.0+13392+f0897f   26/97 
+  Installing       : perl-Term-ANSIColor-4.06-396.el8.noarch              27/97 
+  Installing       : perl-Term-Cap-1.17-395.el8.noarch                    28/97 
+  Installing       : perl-File-Temp-0.230.600-1.el8.noarch                29/97 
+  Installing       : perl-Pod-Simple-1:3.35-395.el8.noarch                30/97 
+  Installing       : perl-HTTP-Tiny-0.074-3.el8.noarch                    31/97 
+  Installing       : perl-podlators-4.11-1.el8.noarch                     32/97 
+  Installing       : perl-Pod-Perldoc-3.28-396.el8.noarch                 33/97 
+  Installing       : perl-Text-ParseWords-3.30-395.el8.noarch             34/97 
+  Installing       : perl-Pod-Usage-4:1.69-395.el8.noarch                 35/97 
+  Installing       : perl-MIME-Base64-3.15-396.el8.x86_64                 36/97 
+  Installing       : perl-Storable-1:3.11-3.el8.x86_64                    37/97 
+  Installing       : perl-Getopt-Long-1:2.50-4.el8.noarch                 38/97 
+  Installing       : perl-Errno-1.28-423.el8_10.x86_64                    39/97 
+  Installing       : perl-Socket-4:2.027-3.el8.x86_64                     40/97 
+  Installing       : perl-Encode-4:2.97-3.el8.x86_64                      41/97 
+  Installing       : perl-Carp-1.42-396.el8.noarch                        42/97 
+  Installing       : perl-Exporter-5.72-396.el8.noarch                    43/97 
+  Installing       : perl-libs-4:5.26.3-423.el8_10.x86_64                 44/97 
+  Installing       : perl-Scalar-List-Utils-3:1.49-2.el8.x86_64           45/97 
+  Installing       : perl-parent-1:0.237-1.el8.noarch                     46/97 
+  Installing       : perl-macros-4:5.26.3-423.el8_10.x86_64               47/97 
+  Installing       : perl-Text-Tabs+Wrap-2013.0523-395.el8.noarch         48/97 
+  Installing       : perl-Unicode-Normalize-1.25-396.el8.x86_64           49/97 
+  Installing       : perl-File-Path-2.15-2.el8.noarch                     50/97 
+  Installing       : perl-IO-1.38-423.el8_10.x86_64                       51/97 
+  Installing       : perl-PathTools-3.74-1.el8.x86_64                     52/97 
+  Installing       : perl-constant-1.33-396.el8.noarch                    53/97 
+  Installing       : perl-threads-1:2.21-2.el8.x86_64                     54/97 
+  Installing       : perl-threads-shared-1.58-2.el8.x86_64                55/97 
+  Installing       : perl-interpreter-4:5.26.3-423.el8_10.x86_64          56/97 
+  Installing       : perl-Error-1:0.17025-2.el8.noarch                    57/97 
+  Installing       : perl-TermReadKey-2.37-7.el8.x86_64                   58/97 
+  Installing       : pcre2-utf16-10.32-3.el8_6.x86_64                     59/97 
+  Installing       : pcre2-utf32-10.32-3.el8_6.x86_64                     60/97 
+  Installing       : isl-0.16.1-6.el8.x86_64                              61/97 
+  Running scriptlet: isl-0.16.1-6.el8.x86_64                              61/97 
+  Installing       : llvm-filesystem-21.1.8-1.module+el8.10.0+23969+c06   62/97 
+  Installing       : llvm-libs-21.1.8-1.module+el8.10.0+23969+c061985f.   63/97 
+  Installing       : git-core-doc-2.43.7-1.el8_10.noarch                  64/97 
+  Installing       : python3-setuptools-39.2.0-9.el8_10.noarch            65/97 
+  Installing       : python3-pip-9.0.3-24.el8.noarch                      66/97 
+  Installing       : python36-3.6.8-39.module+el8.10.0+20784+edafcd43.x   67/97 
+  Running scriptlet: python36-3.6.8-39.module+el8.10.0+20784+edafcd43.x   67/97 
+  Installing       : pkgconf-m4-1.4.2-1.el8.noarch                        68/97 
+  Installing       : pkgconf-pkg-config-1.4.2-1.el8.x86_64                69/97 
+  Installing       : libcom_err-devel-1.45.6-7.el8_10.x86_64              70/97 
+  Installing       : libsepol-devel-2.9-3.el8.x86_64                      71/97 
+  Installing       : libverto-devel-0.3.2-2.el8.x86_64                    72/97 
+  Installing       : pcre2-devel-10.32-3.el8_6.x86_64                     73/97 
+  Installing       : libselinux-devel-2.9-11.el8_10.x86_64                74/97 
+  Installing       : zlib-devel-1.2.11-25.el8.x86_64                      75/97 
+  Installing       : keyutils-libs-devel-1.5.10-9.el8.x86_64              76/97 
+  Installing       : krb5-devel-1.18.2-34.el8_10.x86_64                   77/97 
+  Installing       : kernel-headers-4.18.0-553.137.1.el8_10.x86_64        78/97 
+  Running scriptlet: glibc-headers-2.28-251.el8_10.37.x86_64              79/97 
+  Installing       : glibc-headers-2.28-251.el8_10.37.x86_64              79/97 
+  Installing       : libxcrypt-devel-4.1.1-6.el8.x86_64                   80/97 
+  Installing       : glibc-devel-2.28-251.el8_10.37.x86_64                81/97 
+  Running scriptlet: glibc-devel-2.28-251.el8_10.37.x86_64                81/97 
+  Installing       : gcc-8.5.0-28.el8_10.x86_64                           82/97 
+  Running scriptlet: gcc-8.5.0-28.el8_10.x86_64                           82/97 
+  Installing       : rust-std-static-1.92.0-1.module+el8.10.0+23854+aa7   83/97 
+  Installing       : rust-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_6   84/97 
+  Installing       : emacs-filesystem-1:26.1-15.el8_10.noarch             85/97 
+  Installing       : perl-Git-2.43.7-1.el8_10.noarch                      86/97 
+  Installing       : git-2.43.7-1.el8_10.x86_64                           87/97 
+  Installing       : cargo-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_   88/97 
+  Installing       : openssl-devel-1:1.1.1k-16.el8_6.x86_64               89/97 
+  Installing       : libffi-devel-3.1-24.el8.x86_64                       90/97 
+  Running scriptlet: libffi-devel-3.1-24.el8.x86_64                       90/97 
+  Installing       : rsync-3.1.3-27.el8_10.x86_64                         91/97 
+  Upgrading        : glibc-minimal-langpack-2.28-251.el8_10.37.x86_64     92/97 
+  Cleanup          : glibc-minimal-langpack-2.28-251.el8_10.34.x86_64     93/97 
+  Cleanup          : openssl-libs-1:1.1.1k-15.el8_6.x86_64                94/97 
+  Running scriptlet: openssl-libs-1:1.1.1k-15.el8_6.x86_64                94/97 
+  Cleanup          : glibc-2.28-251.el8_10.34.x86_64                      95/97 
+  Cleanup          : glibc-langpack-en-2.28-251.el8_10.34.x86_64          96/97 
+  Cleanup          : glibc-common-2.28-251.el8_10.34.x86_64               97/97 
+  Running scriptlet: glibc-common-2.28-251.el8_10.34.x86_64               97/97 
+  Running scriptlet: glibc-common-2.28-251.el8_10.37.x86_64               97/97 
+  Verifying        : binutils-2.30-128.el8_10.x86_64                       1/97 
+  Verifying        : emacs-filesystem-1:26.1-15.el8_10.noarch              2/97 
+  Verifying        : glibc-devel-2.28-251.el8_10.37.x86_64                 3/97 
+  Verifying        : glibc-gconv-extra-2.28-251.el8_10.37.x86_64           4/97 
+  Verifying        : glibc-headers-2.28-251.el8_10.37.x86_64               5/97 
+  Verifying        : groff-base-1.22.3-18.el8.x86_64                       6/97 
+  Verifying        : kernel-headers-4.18.0-553.137.1.el8_10.x86_64         7/97 
+  Verifying        : keyutils-libs-devel-1.5.10-9.el8.x86_64               8/97 
+  Verifying        : krb5-devel-1.18.2-34.el8_10.x86_64                    9/97 
+  Verifying        : libcom_err-devel-1.45.6-7.el8_10.x86_64              10/97 
+  Verifying        : libffi-devel-3.1-24.el8.x86_64                       11/97 
+  Verifying        : libgomp-8.5.0-28.el8_10.x86_64                       12/97 
+  Verifying        : libpkgconf-1.4.2-1.el8.x86_64                        13/97 
+  Verifying        : libselinux-devel-2.9-11.el8_10.x86_64                14/97 
+  Verifying        : libsepol-devel-2.9-3.el8.x86_64                      15/97 
+  Verifying        : libverto-devel-0.3.2-2.el8.x86_64                    16/97 
+  Verifying        : libxcrypt-devel-4.1.1-6.el8.x86_64                   17/97 
+  Verifying        : ncurses-6.1-10.20180224.el8.x86_64                   18/97 
+  Verifying        : openssl-1:1.1.1k-16.el8_6.x86_64                     19/97 
+  Verifying        : openssl-devel-1:1.1.1k-16.el8_6.x86_64               20/97 
+  Verifying        : openssl-pkcs11-0.4.10-3.el8.x86_64                   21/97 
+  Verifying        : pcre2-devel-10.32-3.el8_6.x86_64                     22/97 
+  Verifying        : pcre2-utf16-10.32-3.el8_6.x86_64                     23/97 
+  Verifying        : pcre2-utf32-10.32-3.el8_6.x86_64                     24/97 
+  Verifying        : perl-Carp-1.42-396.el8.noarch                        25/97 
+  Verifying        : perl-Data-Dumper-2.167-399.el8.x86_64                26/97 
+  Verifying        : perl-Encode-4:2.97-3.el8.x86_64                      27/97 
+  Verifying        : perl-Errno-1.28-423.el8_10.x86_64                    28/97 
+  Verifying        : perl-Exporter-5.72-396.el8.noarch                    29/97 
+  Verifying        : perl-File-Path-2.15-2.el8.noarch                     30/97 
+  Verifying        : perl-File-Temp-0.230.600-1.el8.noarch                31/97 
+  Verifying        : perl-Getopt-Long-1:2.50-4.el8.noarch                 32/97 
+  Verifying        : perl-HTTP-Tiny-0.074-3.el8.noarch                    33/97 
+  Verifying        : perl-IO-1.38-423.el8_10.x86_64                       34/97 
+  Verifying        : perl-MIME-Base64-3.15-396.el8.x86_64                 35/97 
+  Verifying        : perl-PathTools-3.74-1.el8.x86_64                     36/97 
+  Verifying        : perl-Pod-Escapes-1:1.07-395.el8.noarch               37/97 
+  Verifying        : perl-Pod-Perldoc-3.28-396.el8.noarch                 38/97 
+  Verifying        : perl-Pod-Simple-1:3.35-395.el8.noarch                39/97 
+  Verifying        : perl-Pod-Usage-4:1.69-395.el8.noarch                 40/97 
+  Verifying        : perl-Scalar-List-Utils-3:1.49-2.el8.x86_64           41/97 
+  Verifying        : perl-Socket-4:2.027-3.el8.x86_64                     42/97 
+  Verifying        : perl-Storable-1:3.11-3.el8.x86_64                    43/97 
+  Verifying        : perl-Term-ANSIColor-4.06-396.el8.noarch              44/97 
+  Verifying        : perl-Term-Cap-1.17-395.el8.noarch                    45/97 
+  Verifying        : perl-Text-ParseWords-3.30-395.el8.noarch             46/97 
+  Verifying        : perl-Text-Tabs+Wrap-2013.0523-395.el8.noarch         47/97 
+  Verifying        : perl-Time-Local-1:1.280-1.el8.noarch                 48/97 
+  Verifying        : perl-Unicode-Normalize-1.25-396.el8.x86_64           49/97 
+  Verifying        : perl-constant-1.33-396.el8.noarch                    50/97 
+  Verifying        : perl-interpreter-4:5.26.3-423.el8_10.x86_64          51/97 
+  Verifying        : perl-libs-4:5.26.3-423.el8_10.x86_64                 52/97 
+  Verifying        : perl-macros-4:5.26.3-423.el8_10.x86_64               53/97 
+  Verifying        : perl-parent-1:0.237-1.el8.noarch                     54/97 
+  Verifying        : perl-podlators-4.11-1.el8.noarch                     55/97 
+  Verifying        : perl-threads-1:2.21-2.el8.x86_64                     56/97 
+  Verifying        : perl-threads-shared-1.58-2.el8.x86_64                57/97 
+  Verifying        : pkgconf-1.4.2-1.el8.x86_64                           58/97 
+  Verifying        : pkgconf-m4-1.4.2-1.el8.noarch                        59/97 
+  Verifying        : pkgconf-pkg-config-1.4.2-1.el8.x86_64                60/97 
+  Verifying        : python3-setuptools-39.2.0-9.el8_10.noarch            61/97 
+  Verifying        : rsync-3.1.3-27.el8_10.x86_64                         62/97 
+  Verifying        : zlib-devel-1.2.11-25.el8.x86_64                      63/97 
+  Verifying        : isl-0.16.1-6.el8.x86_64                              64/97 
+  Verifying        : libmpc-1.1.0-9.1.el8.x86_64                          65/97 
+  Verifying        : perl-Digest-1.17-395.el8.noarch                      66/97 
+  Verifying        : perl-Digest-MD5-2.55-396.el8.x86_64                  67/97 
+  Verifying        : perl-Error-1:0.17025-2.el8.noarch                    68/97 
+  Verifying        : perl-IO-Socket-IP-0.39-5.el8.noarch                  69/97 
+  Verifying        : perl-IO-Socket-SSL-2.066-4.module+el8.3.0+6446+594   70/97 
+  Verifying        : perl-Mozilla-CA-20160104-7.module+el8.3.0+6498+9ee   71/97 
+  Verifying        : perl-Net-SSLeay-1.88-2.module+el8.6.0+13392+f0897f   72/97 
+  Verifying        : perl-TermReadKey-2.37-7.el8.x86_64                   73/97 
+  Verifying        : perl-URI-1.73-3.el8.noarch                           74/97 
+  Verifying        : perl-libnet-3.11-3.el8.noarch                        75/97 
+  Verifying        : cpp-8.5.0-28.el8_10.x86_64                           76/97 
+  Verifying        : gcc-8.5.0-28.el8_10.x86_64                           77/97 
+  Verifying        : git-2.43.7-1.el8_10.x86_64                           78/97 
+  Verifying        : git-core-doc-2.43.7-1.el8_10.noarch                  79/97 
+  Verifying        : perl-Git-2.43.7-1.el8_10.noarch                      80/97 
+  Verifying        : python3-pip-9.0.3-24.el8.noarch                      81/97 
+  Verifying        : python36-3.6.8-39.module+el8.10.0+20784+edafcd43.x   82/97 
+  Verifying        : cargo-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_   83/97 
+  Verifying        : llvm-filesystem-21.1.8-1.module+el8.10.0+23969+c06   84/97 
+  Verifying        : llvm-libs-21.1.8-1.module+el8.10.0+23969+c061985f.   85/97 
+  Verifying        : rust-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_6   86/97 
+  Verifying        : rust-std-static-1.92.0-1.module+el8.10.0+23854+aa7   87/97 
+  Verifying        : glibc-2.28-251.el8_10.37.x86_64                      88/97 
+  Verifying        : glibc-2.28-251.el8_10.34.x86_64                      89/97 
+  Verifying        : glibc-common-2.28-251.el8_10.37.x86_64               90/97 
+  Verifying        : glibc-common-2.28-251.el8_10.34.x86_64               91/97 
+  Verifying        : glibc-langpack-en-2.28-251.el8_10.37.x86_64          92/97 
+  Verifying        : glibc-langpack-en-2.28-251.el8_10.34.x86_64          93/97 
+  Verifying        : glibc-minimal-langpack-2.28-251.el8_10.37.x86_64     94/97 
+  Verifying        : glibc-minimal-langpack-2.28-251.el8_10.34.x86_64     95/97 
+  Verifying        : openssl-libs-1:1.1.1k-16.el8_6.x86_64                96/97 
+  Verifying        : openssl-libs-1:1.1.1k-15.el8_6.x86_64                97/97 
+
+Upgraded:
+  glibc-2.28-251.el8_10.37.x86_64                                               
+  glibc-common-2.28-251.el8_10.37.x86_64                                        
+  glibc-langpack-en-2.28-251.el8_10.37.x86_64                                   
+  glibc-minimal-langpack-2.28-251.el8_10.37.x86_64                              
+  openssl-libs-1:1.1.1k-16.el8_6.x86_64                                         
+Installed:
+  binutils-2.30-128.el8_10.x86_64                                               
+  cargo-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_64                          
+  cpp-8.5.0-28.el8_10.x86_64                                                    
+  emacs-filesystem-1:26.1-15.el8_10.noarch                                      
+  gcc-8.5.0-28.el8_10.x86_64                                                    
+  git-2.43.7-1.el8_10.x86_64                                                    
+  git-core-doc-2.43.7-1.el8_10.noarch                                           
+  glibc-devel-2.28-251.el8_10.37.x86_64                                         
+  glibc-gconv-extra-2.28-251.el8_10.37.x86_64                                   
+  glibc-headers-2.28-251.el8_10.37.x86_64                                       
+  groff-base-1.22.3-18.el8.x86_64                                               
+  isl-0.16.1-6.el8.x86_64                                                       
+  kernel-headers-4.18.0-553.137.1.el8_10.x86_64                                 
+  keyutils-libs-devel-1.5.10-9.el8.x86_64                                       
+  krb5-devel-1.18.2-34.el8_10.x86_64                                            
+  libcom_err-devel-1.45.6-7.el8_10.x86_64                                       
+  libffi-devel-3.1-24.el8.x86_64                                                
+  libgomp-8.5.0-28.el8_10.x86_64                                                
+  libmpc-1.1.0-9.1.el8.x86_64                                                   
+  libpkgconf-1.4.2-1.el8.x86_64                                                 
+  libselinux-devel-2.9-11.el8_10.x86_64                                         
+  libsepol-devel-2.9-3.el8.x86_64                                               
+  libverto-devel-0.3.2-2.el8.x86_64                                             
+  libxcrypt-devel-4.1.1-6.el8.x86_64                                            
+  llvm-filesystem-21.1.8-1.module+el8.10.0+23969+c061985f.x86_64                
+  llvm-libs-21.1.8-1.module+el8.10.0+23969+c061985f.x86_64                      
+  ncurses-6.1-10.20180224.el8.x86_64                                            
+  openssl-1:1.1.1k-16.el8_6.x86_64                                              
+  openssl-devel-1:1.1.1k-16.el8_6.x86_64                                        
+  openssl-pkcs11-0.4.10-3.el8.x86_64                                            
+  pcre2-devel-10.32-3.el8_6.x86_64                                              
+  pcre2-utf16-10.32-3.el8_6.x86_64                                              
+  pcre2-utf32-10.32-3.el8_6.x86_64                                              
+  perl-Carp-1.42-396.el8.noarch                                                 
+  perl-Data-Dumper-2.167-399.el8.x86_64                                         
+  perl-Digest-1.17-395.el8.noarch                                               
+  perl-Digest-MD5-2.55-396.el8.x86_64                                           
+  perl-Encode-4:2.97-3.el8.x86_64                                               
+  perl-Errno-1.28-423.el8_10.x86_64                                             
+  perl-Error-1:0.17025-2.el8.noarch                                             
+  perl-Exporter-5.72-396.el8.noarch                                             
+  perl-File-Path-2.15-2.el8.noarch                                              
+  perl-File-Temp-0.230.600-1.el8.noarch                                         
+  perl-Getopt-Long-1:2.50-4.el8.noarch                                          
+  perl-Git-2.43.7-1.el8_10.noarch                                               
+  perl-HTTP-Tiny-0.074-3.el8.noarch                                             
+  perl-IO-1.38-423.el8_10.x86_64                                                
+  perl-IO-Socket-IP-0.39-5.el8.noarch                                           
+  perl-IO-Socket-SSL-2.066-4.module+el8.3.0+6446+594cad75.noarch                
+  perl-MIME-Base64-3.15-396.el8.x86_64                                          
+  perl-Mozilla-CA-20160104-7.module+el8.3.0+6498+9eecfe51.noarch                
+  perl-Net-SSLeay-1.88-2.module+el8.6.0+13392+f0897f98.x86_64                   
+  perl-PathTools-3.74-1.el8.x86_64                                              
+  perl-Pod-Escapes-1:1.07-395.el8.noarch                                        
+  perl-Pod-Perldoc-3.28-396.el8.noarch                                          
+  perl-Pod-Simple-1:3.35-395.el8.noarch                                         
+  perl-Pod-Usage-4:1.69-395.el8.noarch                                          
+  perl-Scalar-List-Utils-3:1.49-2.el8.x86_64                                    
+  perl-Socket-4:2.027-3.el8.x86_64                                              
+  perl-Storable-1:3.11-3.el8.x86_64                                             
+  perl-Term-ANSIColor-4.06-396.el8.noarch                                       
+  perl-Term-Cap-1.17-395.el8.noarch                                             
+  perl-TermReadKey-2.37-7.el8.x86_64                                            
+  perl-Text-ParseWords-3.30-395.el8.noarch                                      
+  perl-Text-Tabs+Wrap-2013.0523-395.el8.noarch                                  
+  perl-Time-Local-1:1.280-1.el8.noarch                                          
+  perl-URI-1.73-3.el8.noarch                                                    
+  perl-Unicode-Normalize-1.25-396.el8.x86_64                                    
+  perl-constant-1.33-396.el8.noarch                                             
+  perl-interpreter-4:5.26.3-423.el8_10.x86_64                                   
+  perl-libnet-3.11-3.el8.noarch                                                 
+  perl-libs-4:5.26.3-423.el8_10.x86_64                                          
+  perl-macros-4:5.26.3-423.el8_10.x86_64                                        
+  perl-parent-1:0.237-1.el8.noarch                                              
+  perl-podlators-4.11-1.el8.noarch                                              
+  perl-threads-1:2.21-2.el8.x86_64                                              
+  perl-threads-shared-1.58-2.el8.x86_64                                         
+  pkgconf-1.4.2-1.el8.x86_64                                                    
+  pkgconf-m4-1.4.2-1.el8.noarch                                                 
+  pkgconf-pkg-config-1.4.2-1.el8.x86_64                                         
+  python3-pip-9.0.3-24.el8.noarch                                               
+  python3-setuptools-39.2.0-9.el8_10.noarch                                     
+  python36-3.6.8-39.module+el8.10.0+20784+edafcd43.x86_64                       
+  rsync-3.1.3-27.el8_10.x86_64                                                  
+  rust-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_64                           
+  rust-std-static-1.92.0-1.module+el8.10.0+23854+aa7622f9.x86_64                
+  zlib-devel-1.2.11-25.el8.x86_64                                               
+
+Complete!
++ /usr/bin/python3 -m venv /tmp/venv --system-site-packages --without-pip
++ source /tmp/venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/tmp/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/tmp/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ '[' 'x(venv) ' '!=' x ']'
+++ PS1='(venv) '
+++ export PS1
+++ '[' -n /bin/bash -o -n '' ']'
+++ hash -r
++ '[' -f /tmp/src/upper-constraints.txt ']'
++ [[ -n '' ]]
++ install_wheels
++ '[' -f /tmp/src/build-requirements.txt ']'
++ '[' -f setup.py ']'
++ '[' -f /tmp/src/requirements.txt ']'
++ '[' '!' -f /output/requirements.txt ']'
++ /usr/bin/python3 -m pip install --cache-dir=/output/wheels -r /tmp/src/requirements.txt
+WARNING: Running pip install with root privileges is generally not a good idea. Try `__main__.py install --user` instead.
+Double requirement given: urllib3==1.26.20 (from -r /tmp/src/requirements.txt (line 5)) (already in urllib3 (from -r /tmp/src/requirements.txt (line 2)), name='urllib3')
+Error: building at STEP "RUN /output/scripts/assemble": while running runtime: exit status 1
+
+An error occurred (rc=1), see output line(s) above for details.

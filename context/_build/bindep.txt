@@ -1,0 +1,6 @@
+git [platform:rpm]
+rsync [platform:rpm]
+python3-devel [platform:rpm]
+gcc [platform:rpm]
+libffi-devel [platform:rpm]
+openssl-devel [platform:rpm]

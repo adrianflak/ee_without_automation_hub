@@ -1,0 +1,8 @@
+git [platform:dpkg]
+python3 [platform:dpkg]
+python3-pip [platform:dpkg]
+
+git [platform:rpm]
+python3 [platform:rpm]
+python3-pip [platform:rpm]
+

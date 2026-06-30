@@ -1,0 +1,21 @@
+---
+version: 3
+
+images: 
+  base_image:
+    name: registry.redhat.io/ansible-automation-platform-25/ee-minimal-rhel8:latest
+
+dependencies: 
+  galaxy: requirements.yml
+  system: bindep.txt
+
+additional_build_steps:
+  prepend_base:
+    - RUN microdnf install -y dnf && microdnf clean all
+  prepend_final: 
+    - RUN python3 -m pip install --upgrade pip setuptools wheel setuptools-rust
+  append_final:
+    - RUN ansible-galaxy collection list
+
+
+
